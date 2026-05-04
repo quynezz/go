@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 
 if [ $# -eq 0 ]; then
-    echo "please enter file name"
+    echo "please enter chapter and file name"
     exit
 fi
 
-filename="$1"
+chapter="$1"
+filename="$2"
 
-cd ./build/ && go build ../"$filename.go" && ./"$filename"
+cd ./build/ && go build ../"ch$chapter/$filename.go" && ./"$filename"
